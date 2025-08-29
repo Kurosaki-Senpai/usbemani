@@ -24,6 +24,14 @@ void _impl_hid_inputReportUSBemani(void) {
   tud_hid_report(ReportID_Input, &input, sizeof(input));
 }
 
+void _impl_hid_inputReportKeyboard(void) {
+  static USB_InputReport_Keyboard_t input;
+
+  memset(&input, 0, sizeof(input));
+  CALLBACK_OnKeyboardInputRequest(&input);
+  tud_hid_report(ReportID_Input, &input, sizeof(input));
+}
+
 // Sends input report data to the host.
 uint16_t _impl_hid_handleInputReport(uint8_t *buffer) {
   if (_usb_status.mode == USB_DeviceType_KonamiCloud) {
@@ -32,6 +40,10 @@ uint16_t _impl_hid_handleInputReport(uint8_t *buffer) {
     CALLBACK_OnKonamiCloudInputRequest(input);
     return sizeof(USB_InputReport_KonamiCloud_t);
 #endif
+  } else if (_usb_status.mode == USB_DeviceType_Keyboard) {
+    USB_InputReport_Keyboard_t *input = (USB_InputReport_Keyboard_t *)buffer;
+    CALLBACK_OnKeyboardInputRequest(input);
+    return sizeof(USB_InputReport_Keyboard_t);
   } else {
     USB_InputReport_USBemani_t *input = (USB_InputReport_USBemani_t *)buffer;
     CALLBACK_OnUSBemaniInputRequest(input);
@@ -83,6 +95,8 @@ void _impl_hid_dataHandlerTask(void) {
   if (tud_hid_ready()) {
     if (_usb_status.mode == USB_DeviceType_KonamiCloud)
       _impl_hid_inputReportKonamiCloud();
+    else if (_usb_status.mode == USB_DeviceType_Keyboard)
+      _impl_hid_inputReportKeyboard();
     else
       _impl_hid_inputReportUSBemani();
   }

@@ -2,6 +2,7 @@
 typedef enum {
   USB_DeviceType_USBemani,
   USB_DeviceType_KonamiCloud,
+  USB_DeviceType_Keyboard,
 } USB_DeviceType_t;
 
 typedef enum {

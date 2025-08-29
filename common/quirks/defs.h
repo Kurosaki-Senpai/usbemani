@@ -2,10 +2,12 @@
 
 typedef enum {
   Quirk_IIDX_LR2,
-  Quirk_IIDX_FiveKeys
+  Quirk_IIDX_FiveKeys,
+  Quirk_KeyboardOutput,
 } Quirks_Type_t;
 
 typedef struct {
   bool Quirk_IIDX_LR2       : 1;
   bool Quirk_IIDX_FiveKeys  : 1;
+  bool Quirk_KeyboardOutput : 1;
 } Quirks_t;

@@ -33,3 +33,23 @@ static inline void HID_KonamiCloudCheck(void) {
     HID_SetMode(USB_DeviceType_KonamiCloud);
 #endif
 }
+
+// Optionally check a custom boot combo to enable keyboard descriptors; normally handled in Quirks_Init
+static inline void HID_KeyboardCheck(void) {
+#if defined(QUIRK_KEYBOARD_OUTPUT_BUTTON_COMBO)
+  uint8_t  check_buttons[] = { QUIRK_KEYBOARD_OUTPUT_BUTTON_COMBO };
+  uint16_t required_buttons = 0;
+  uint16_t     held_buttons = 0;
+
+  for (uint8_t i = 0; i < sizeof(check_buttons); i++) {
+    const uint16_t mask = (1 << check_buttons[i]);
+    required_buttons |= mask;
+
+    if (Button_GetRaw(check_buttons[i]))
+      held_buttons |= mask;
+  }
+
+  if (held_buttons == required_buttons)
+    HID_SetMode(USB_DeviceType_Keyboard);
+#endif
+}

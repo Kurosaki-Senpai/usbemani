@@ -28,4 +28,10 @@ void Quirks_Init(void) {
 #if defined(QUIRK_IIDX_FIVEKEYS_BUTTON_COMBO)
   Quirks_CheckAndEnable(QUIRK_IIDX_FIVEKEYS_BUTTON_COMBO, Quirk_IIDX_FiveKeys);
 #endif
+#if defined(QUIRK_KEYBOARD_OUTPUT_BUTTON_COMBO)
+  Quirks_CheckAndEnable(QUIRK_KEYBOARD_OUTPUT_BUTTON_COMBO, Quirk_KeyboardOutput);
+  if (quirks.Quirk_KeyboardOutput) {
+    HID_SetMode(USB_DeviceType_Keyboard);
+  }
+#endif
 }

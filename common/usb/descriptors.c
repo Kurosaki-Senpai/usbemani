@@ -5,6 +5,7 @@
 #if defined(KONAMI_CLOUD_ENABLED)
 #include "usb/descriptors/konamicloud.c"
 #endif
+#include "usb/descriptors/keyboard.c"
 
 _usb_status_t _usb_status = {
   .mode = USB_DeviceType_USBemani,
@@ -25,6 +26,11 @@ void HID_SetMode(USB_DeviceType_t new_mode) {
     _usb_status.config_descriptor = (USB_CONFIG *)&KonamiCloud_Configuration;
     return;
 #endif
+  case USB_DeviceType_Keyboard:
+    _usb_status.device_descriptor = (USB_DEVICE *)&Keyboard_Device,
+    _usb_status.report_descriptor = (USB_REPORT *)&Keyboard_Report,
+    _usb_status.config_descriptor = (USB_CONFIG *)&Keyboard_Configuration;
+    return;
   // Default behavior: use USBemani descriptors
   default:
     _usb_status.device_descriptor = (USB_DEVICE *)&USBemani_Device,
